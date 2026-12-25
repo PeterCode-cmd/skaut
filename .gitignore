@@ -4,6 +4,8 @@
 !/.gitignore
 !/README.md
 !/requirements.txt
+!/pyproject.toml
+!/.prettierrc
 !/engine/
 !/scout/
 !/tests/

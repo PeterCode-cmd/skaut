@@ -73,7 +73,7 @@ That makes the demo a test as well: the engine has to recover the true strength 
 
 - **No fixed dates.** "Today" is the day after the last match in the data (`engine/czas.py`), so seasons and test windows move on their own. A test fails if anyone hard-codes a date.
 - **Safe refresh.** `python -m engine.odswiez` computes everything on the side, runs the tests and compares model quality. It replaces the current version only if nothing got worse, and it can be rolled back.
-- Code comments and names are in Polish.
+- Code comments and names are in Polish. Python is formatted with Black, the frontend with Prettier.
 
 ## Data
 
