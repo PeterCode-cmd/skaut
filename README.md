@@ -2,6 +2,8 @@
 
 A scouting system for the Polish football league. It rates players, estimates who could be signed and for how much, and explains every suggestion. Claims that did not survive a test on later data are shown as rejected.
 
+**[Open the live demo](https://petercode-cmd.github.io/skaut/)** (nothing to install)
+
 The interface is in Polish. Everything you see here is a **made-up league**: the clubs, players and results are simulated, because I can't share the data I use privately.
 
 ![Search in plain Polish](docs/img/search.jpg)
@@ -9,6 +11,10 @@ The interface is in Polish. Everything you see here is a **made-up league**: the
 *"Left-footed centre-back up to 24, good on the ball, up to 3m". The sentence becomes filters you can edit.*
 
 ## Try it
+
+The [live demo](https://petercode-cmd.github.io/skaut/) has no server behind it. Pages load as ready files, and the first search starts the real Python code inside your browser ([Pyodide](https://pyodide.org)). That takes a few seconds once, then answers are instant. Notes you write stay in your browser.
+
+To run it locally:
 
 ```bash
 git clone https://github.com/PeterCode-cmd/skaut.git && cd skaut
@@ -68,7 +74,7 @@ That makes the demo a test as well: the engine has to recover the true strength 
 |---|---|
 | `engine/` | 23 steps from raw tables to models and JSON: league strength, clean ratings, snapshots, value, minutes, reach, fees, club needs |
 | `scout/` | FastAPI server, the sentence parser, and a frontend in plain JavaScript with no build step |
-| `demo/` | the simulated league |
+| `demo/` | the simulated league, and `demo/strona/`, which turns the app into a static site |
 | `tests/` | run on the demo in CI, including colour contrast of all 756 theme variants |
 
 - **No fixed dates.** "Today" is the day after the last match in the data (`engine/czas.py`), so seasons and test windows move on their own. A test fails if anyone hard-codes a date.
