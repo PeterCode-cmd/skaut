@@ -1,0 +1,25 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Simulate the league and run the whole engine
+        run: python -m demo --bez-panelu
+      - name: Tests
+        run: SCOUT_DATA=demo/data python -m pytest -q tests
+      - name: Colour contrast of every theme
+        run: node tests/kontrast.mjs

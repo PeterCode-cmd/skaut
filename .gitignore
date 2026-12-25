@@ -1,0 +1,32 @@
+# Lista dozwolonych: wszystko jest pominiete, dopoki nie zostanie tu wymienione.
+# Dane, zdjecia, notatki, raporty i skrypty pobierajace nie moga trafic do repozytorium przez pomylke.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/engine/
+!/scout/
+!/tests/
+!/demo/
+!/docs/
+!/.github/
+# wyniki i dane, takze wewnatrz dozwolonych folderow
+__pycache__/
+*.pyc
+*.parquet
+*.pkl
+*.csv
+*.gz
+*.duckdb
+*.log
+*.bak
+.DS_Store
+/demo/data/
+# wczesna wersja panelu, juz nieuzywana
+/scout/abroad_data.py
+/scout/abroad_model.py
+/scout/build_db.py
+/scout/pipeline.py
+/scout/profiles.py
+/scout/transfer_model.py
+/scout/value_model.py
